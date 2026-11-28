@@ -8,7 +8,7 @@ This repo has the full group project pipeline for crop suitability in Thailand, 
 
 ## The idea in one paragraph
 
-The group model recommends the top 3 crops from a soil test (N, P, K, pH) and season weather (temperature, humidity, rainfall). It scores 99.55% on the test set but only 0.23 F1 against real planted area in Thailand. Notebook 03 **clips** every Thai soil value that is outside the training data and predicts as normal. My notebook 04 counts these values first (`out_count`) and turns them into a flag, so the officer knows when the model is guessing outside its experience.
+The group model recommends the top 3 crops from a soil test (N, P, K, pH) and season weather (temperature, humidity, rainfall). It scores 99.55% on the test set but only 0.23 F1 against real planted area in Thailand (group final report). Notebook 03 **clips** every Thai soil value that is outside the training data and predicts as normal. My notebook 04 counts these values first (`out_count`) and turns them into a flag, so the officer knows when the model is guessing outside its experience.
 
 | out_count | Level | Action |
 |---|---|---|
@@ -33,7 +33,7 @@ pip install -r requirements.txt
 jupyter lab
 ```
 
-1. Open `notebooks/03_crop_suitability_map.ipynb` and choose **Run All**. This step is optional, because its outputs are already in `outputs/`.
+1. Open `notebooks/03_crop_suitability_map.ipynb` and choose **Run All** to rebuild the map and the files in `outputs/`.
 2. Open `notebooks/04_out_of_range_check.ipynb` and choose **Run All**. It takes about 1 minute and needs only the files in `data/`.
 
 The soil file `data/soil/thailand_soil_samples.csv` is included, so no download is needed. If you delete it, notebook 03 downloads it again from SISoil.
@@ -59,7 +59,7 @@ The soil file `data/soil/thailand_soil_samples.csv` is included, so no download 
 
 ```text
 ├── notebooks/
-│   ├── 03_crop_suitability_map.ipynb      # group: prediction, evaluation and map
+│   ├── 03_crop_suitability_map.ipynb      # group (final version): prediction, evaluation and map
 │   └── 04_out_of_range_check.ipynb        # me: out-of-range check (exam extension)
 ├── data/
 │   ├── raw/                               # Kaggle CSV, TMD climate normals (XML), old LDD soil.xml
