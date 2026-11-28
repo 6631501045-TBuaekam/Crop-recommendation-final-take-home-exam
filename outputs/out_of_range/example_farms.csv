@@ -1,0 +1,4 @@
+﻿case,out inputs,top 3,decision
+A: typical central plain field,-,"rice 0.31, banana 0.22, coffee 0.15",Low: check soil and water first
+B: high-potassium soil,K,"banana 0.28, papaya 0.21, rice 0.19",Caution: officer checks the out-of-range input
+"C: acid, high-P soil","P, K, ph","coconut 0.33, banana 0.20, rice 0.20",Do not use model: re-test soil
