@@ -1,0 +1,16 @@
+digraph W {
+ rankdir=TB; dpi=220; nodesep=0.3; ranksep=0.28;
+ node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, fillcolor="#eef3f8", color="#3b5b7a", width=2.6];
+ edge [color="#3b5b7a", fontname="Helvetica", fontsize=8];
+ a [label="1. Collect data\n(Kaggle, LDD, TMD, OAE)"];
+ b [label="2. Validate\n(types, QA flags, missing,\nduplicates, Thai→English names)"];
+ c [label="3. Preprocess\n(N from OM, season weather,\none-hot location, scaling)"];
+ d [label="4. Train and select model\n(5 models, stratified 80/20,\n5-fold CV → Random Forest)"];
+ e [label="5. Test\n(accuracy, macro F1,\ntop-3 hit rate on 440 rows)"];
+ f [label="6. Range check (NEW)\ncount inputs outside\ntraining range", fillcolor="#fff2cc", color="#b8860b"];
+ g [label="7. Predict\ntop-3 crops + probability\n(12 Thai crops)"];
+ h [label="8. Interpret with decision rules\n(Table 6) → officer review"];
+ i [label="9. Field validation\n(province F1 vs OAE)"];
+ j [label="10. Feedback\n(decision log, yields,\nnew soil tests → retrain)", fillcolor="#e2f0d9", color="#4a7a3a"];
+ a->b->c->d->e->f->g->h->i->j; j->c [label="retrain", style=dashed, constraint=false];
+}

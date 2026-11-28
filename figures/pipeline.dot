@@ -1,0 +1,21 @@
+digraph G {
+ rankdir=TB; dpi=220; nodesep=0.2; ranksep=0.3;
+ node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, fillcolor="#eef3f8", color="#3b5b7a"];
+ edge [color="#3b5b7a", fontname="Helvetica", fontsize=8];
+ subgraph cluster_src { label="1. Sources"; fontname="Helvetica-Bold"; fontsize=10; color="#bbbbbb";
+  kag [label="Kaggle Crop Recommendation\nCSV · 2,200 rows\nN, P, K, temp, humidity,\npH, rainfall, label"];
+  ldd [label="LDD soil tests (SISoil)\nCSV · 125,855 points\nid, lat, lon, pH, OM, P, K"];
+  tmd [label="TMD climate normals\nXML · 120 stations\nmonthly temp, humidity, rain"];
+  oae [label="OAE planted area\nCSV · 77 provinces"]; }
+ subgraph cluster_prep { label="2. Cleaning and transformation"; fontname="Helvetica-Bold"; fontsize=10; color="#bbbbbb";
+  train [label="TRAINING_TABLE\n+ location (1-NN province)\none-hot → 23 features\ntarget = label"];
+  point [label="SOIL_POINT (PK id)\nQA-flag filter, N = OM × 20\nnearest station (FK station)\nseason weather average"];
+  rng [label="NEW: RANGE_CHECK\nout_count per point\n(inputs outside\ntraining min–max)", fillcolor="#fff2cc", color="#b8860b"]; }
+ subgraph cluster_model { label="3. Model and storage"; fontname="Helvetica-Bold"; fontsize=10; color="#bbbbbb";
+  rf [label="StandardScaler +\nRandom Forest\n(pipeline file)"];
+  pred [label="PREDICTION\n(FK point id, season)\ntop-3 crops, top-1 prob,\nout_count"];
+  dist [label="DISTRICT_SUITABILITY\n(PK province, amphoe, crop)\n% points in top 3,\n% points in range"]; }
+ out [label="4. Outputs\nmap, decision log,\nvalidation vs OAE", fillcolor="#e2f0d9", color="#4a7a3a"];
+ kag -> train; ldd -> point; tmd -> point [label="nearest\nstation"]; train -> rf [label="fit"];
+ point -> rng; rng -> rf [label="clip + flag"]; rf -> pred; pred -> dist [label="group by\ndistrict"]; dist -> out; oae -> out [label="compare"];
+}
